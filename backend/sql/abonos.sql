@@ -1,0 +1,15 @@
+DROP SEQUENCE IF EXISTS cont_abonos CASCADE;
+CREATE SEQUENCE IF NOT EXISTS cont_abonos AS BIGINT START WITH 1 INCREMENT BY 1 NO MINVALUE NO MAXVALUE;
+ALTER SEQUENCE IF EXISTS cont_abonos OWNER TO lehiam;
+
+DROP TABLE IF EXISTS abonos CASCADE;
+CREATE TABLE public.abonos(
+    id_abono integer NOT NULL PRIMARY KEY DEFAULT nextval('cont_abonos') NOT NULL,
+    id_deuda integer NOT NULL,
+    FOREIGN KEY (id_abono) REFERENCES deudas(id),
+    monto_abono NUMERIC(10,2) NOT NULL
+);
+
+ALTER TABLE IF EXISTS deudas OWNER TO lehiam;
+
+ALTER SEQUENCE IF EXISTS cont_deudas OWNED BY deudas.id;

@@ -4,7 +4,7 @@ ALTER SEQUENCE IF EXISTS cont_deudas OWNER TO lehiam;
 
 DROP TABLE IF EXISTS deudas CASCADE;
 CREATE TABLE public.deudas(
-    id integer DEFAULT nextval('cont_deudas') NOT NULL,
+    id integer PRIMARY KEY DEFAULT nextval('cont_deudas') NOT NULL,
     monto_deuda integer NOT NULL,
     descripcion text NOT NULL,
     fecha timestamp NOT NULL,
