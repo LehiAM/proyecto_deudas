@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Deudas</title>
+</head>
+<body>
+
+    <header>
+
+        <h1>Proyecto Deudas</h1>
+
+    </header>
+
+    <aside>
+
+        <ul>
+            <li><button>Ver deudas</button></li>
+            <li><button>Nueva deuda</button></li>
+        </ul>
+
+    </aside>
+    
+    <div id="no_deuda">
+        <h1>No hay deudas aún</h1>
+    </div>
+
+    <div id="lista_deudas">
+        <h1>Lista de deudas: </h1>
+        <br>
+        <h2>¡Registra tu primera deuda!</h2>
+    </div>
+
+    <div id="add_nueva_deuda">
+        <div>
+            Agregar deuda (falta fecha)
+            <form action="/deuda" method="post">
+                <label for="nombred">Nombre deuda: </label>
+                <input type="text" id="nd" name="nombre_deuda" placeholder="Introduce nombre para deuda" required>
+                
+                <label for="montod">Monto deuda: </label>
+                <input type="number" id="mdeuda" name="monto_deuda" placeholder="Introduce deuda aquí" required>
+
+                <label for="acr">nombre_acreedor: </label>
+                <input type="text" id="acreed" name="nombre_acreedor" placeholder="nombre de usuario acreedor" required>
+                
+                <button type="submit">Agregar deuda</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="detalles_deuda">
+
+        <h3>Aquí se revelarán los detalles de cada deuda
+            <br>El monto <br>El saldo restante <br>Los abonos <br>etc
+        </h3>
+        
+    </div>
+
+    <div id="add_abono">
+        <h3>Aquí agregamos los abonos</h3>
+
+        <form action="/deuda" method="post">
+            <label for="ab">Monto abono: </label>
+            <input type="number" name="cant_abono" placeholder="Inserta abono aquí" required>
+
+            <button type="submit">Guardar</button>
+        </form>
+    </div>
+
+    <div id="confirm_borrar">
+        <h3>¿Seguro que quierres borrar esto?</h3>
+    </div>
+
+    
+</body>
+</html>
