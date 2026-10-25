@@ -7,6 +7,9 @@
 </head>
 <body>
 
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+
     <header>
 
         <h1>Proyecto Deudas</h1>
@@ -32,10 +35,10 @@
         <h2>¡Registra tu primera deuda!</h2>
     </div>
 
-    <div id="add_nueva_deuda">
+    <div id="add_nueva_deuda" >
         <div>
             Agregar deuda (falta fecha)
-            <form action="/deuda" method="post">
+            <form method="post" id="form_ndeuda">
                 <label for="nombred">Nombre deuda: </label>
                 <input type="text" id="nd" name="nombre_deuda" placeholder="Introduce nombre para deuda" required>
                 
@@ -73,6 +76,6 @@
         <h3>¿Seguro que quierres borrar esto?</h3>
     </div>
 
-    
+    <script src="backend/scripts.js"></script>
 </body>
 </html>
