@@ -2,6 +2,47 @@
 
 $(document).ready(function(){
 
+    console.log("El document.ready se ejecutó");
+
+
+    //AJAX PARA OBTENER DEUDAS EN FRONTEND
+        console.log("Te vas a ejecutar o nel?");
+        $.ajax({
+            url: 'http://localhost:3000/api/deudas',
+            type: 'GET',
+            success: function(datos){
+                console.log("Te vas a ejecutar alv?");
+                console.log("result");
+                //TODO Vamos a mostrar aquí los datos de la tabla 'usuarios'
+                //TODO Si la tabla está vacía, mostrará el mensaje por default "no hay deudas"
+                //TODO si no, lo elimina y reemplaza por la tabla
+                if (datos.length > 0){
+                    $('#display_deudas').empty();
+                    datos.forEach(function(fila){
+                        $('#display_deudas').append(
+                            `<p>Descripción: ${fila.descripcion} - Monto: ${fila.monto_deuda} - Debe a: ${fila.acreedor} - Fecha: ${fila.fecha}</p>`
+                        );
+                    })
+                }else { //if (datos.length === 0)
+                    $('#display_deudas').html(
+                        '<h2>No hay deudas aún. ¡Registra tu primera deuda!</h2>'
+                    );
+                }
+            },
+            error: function(xhr, status, error){
+                //*Aquí estamos obteniendo información
+                //*sobre posibles problemas 
+                console.log("Ups");
+                console.log(xhr.status);
+                console.log(xhr.responseText);
+                console.log("Estado", status);
+                console.log("Error: ", error);
+            }
+        });
+
+        console.log("Se ejecutó? O nel")
+
+
     $('#form_ndeuda').on('submit', function(e){
         e.preventDefault(); //Para evitar que la página se recarge
 
@@ -36,8 +77,9 @@ $(document).ready(function(){
                 console.log(xhr.responseText);
             }
         });
-    }); //? ESTE YA FUNCIONA, YA SOLO HAY QUE CONECTAR A BDD
-    //TODO HAY QUE REVISAR EL SERVER JS, SU FUNCIÓN
+
+        
+    }); 
 });
 
 

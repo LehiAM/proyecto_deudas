@@ -15,15 +15,11 @@ app.listen(3000, () => {
     console.log('Servidor corriendo en puerto 3000');
 });
 
-app.get('/deudas', async(req,res) => {
-    /* res.json({
-        mensaje: "Hola desde Express!",
-        estado: "éxito",
-        codigo: 200
-    }); */
+
+//?CONSULTAR DEUDAS (IMPRIMIR EN EL FRONTEND)
+app.get('/api/deudas', async(req,res) => {
     try{
-        //const consulta1 = await pool.query('SELECT * FROM deudas');
-        const consulta1 = await pool.query('SELECT * FROM usuario');
+        const consulta1 = await pool.query('SELECT * FROM deudas');
         res.json(consulta1.rows);
     }catch(error){
         console.error(error);
@@ -65,6 +61,7 @@ app.post('/api/deudas', async(req, res) => {
     console.log("llegó bien???")
     
 });
+
 
 //? ESTOS ES PARA LA BDD
 const pool = require('./db');
