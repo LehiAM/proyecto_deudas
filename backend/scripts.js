@@ -67,7 +67,8 @@ function cargarDeudas(){
                     $('#display_deudas').empty();
                     datos.forEach(function(fila){
                         $('#display_deudas').append(
-                            `<p>Descripción: ${fila.descripcion} - Monto: ${fila.monto_deuda} - Debe a: ${fila.acreedor} - Fecha: ${fila.fecha}</p>`
+                            `<p>Descripción: ${fila.descripcion} - Monto: ${fila.monto_deuda} - 
+                            Debe a: ${fila.acreedor} - Fecha: ${fila.fecha} - </p>`
                         );
                     })
                 }else { //if (datos.length === 0)
