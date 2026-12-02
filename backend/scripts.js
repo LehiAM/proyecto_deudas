@@ -66,14 +66,21 @@ function cargarDeudas(){
                 if (datos.length > 0){
                     $('#display_deudas').empty();
                     datos.forEach(function(fila){
+                        //! .html() reemplaza el contenido
+                        //! .append() agrega a contenido ya existente
                         $('#display_deudas').append(
                             `<p>Descripción: ${fila.descripcion} - Monto: ${fila.monto_deuda} - 
                             Debe a: ${fila.acreedor} - Fecha: ${fila.fecha} - </p>`
                         );
+                        $('#display_deudas').append(
+                            '<button class="ver_detalles" data-id="${fila.id}">Ver detalles</button>'
+                        );
                     })
+                    
                 }else { //if (datos.length === 0)
                     $('#display_deudas').html(
-                        '<h2>No hay deudas aún. ¡Registra tu primera deuda!</h2>'
+                        '<h2>No hay deudas aún. ¡Registra tu primera deuda!</h2> <b> <button>Agregar deuda</button>'
+                        
                     );
                 }
             },
