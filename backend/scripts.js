@@ -97,4 +97,11 @@ function cargarDeudas(){
 
 }
 
+//TODO Función para módulo "ver más detalles" de cada deuda
+$(function(){
+    $(document).on("click", ".ver_detalles", function(){
+        $(".detalles_deuda").toggleClass("d-none");
+    });
+});
+
 //TODO continuar con conectar el primer formulario
